@@ -1,0 +1,77 @@
+[
+  {
+    "Hotel_Name":"Hotel Da Vinci",
+    "Review":" Hotel was great clean friendly staff free breakfast every morning with good selection good wifi connection nice sized room with bath fridge in room Personally loved the fact that the hotel isn t in the city centre but is literally next to a train station that you can easily get to and from the airport city Would definitely stay again   Would have appreciated a shop in the hotel that sold drinking water etc but not necessity Would recommend if like us you arrive late at night to bring drinks from plane airport as there s no shop nearby There is a minibar though if you want to pay those prices ",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Urban Lodge Hotel",
+    "Review":"No Positive  No tissue paper box was present at the room",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Alexandra Barcelona A DoubleTree by Hilton",
+    "Review":" Nice welcoming and service  Pillows ",
+    "Sentiment":"netral"
+  },
+  {
+    "Hotel_Name":"Hotel Principe Di Savoia",
+    "Review":" Everything including the nice upgrade The Hotel has been revamped and what a surprise Love every second of it including in room dining which was excellent No Negative",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Hotel Esther a",
+    "Review":" Lovely hotel v welcoming staff  No Negative",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Holiday Inn London Bloomsbury",
+    "Review":" The location is perfect if you don t have a lot of time and you want to have a look at the city centre   They don t have free wifi",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Holiday Inn London Wembley",
+    "Review":" Location price It did not cost much more to have breakfast included Room was a reasonable size and bed was comfortable   Room generally a bit shabby with some lack of maintenance Some crumbs on bedroom floor these issues did not spoil our minibreak It would be nice to have vegetarian sausages available for breakfast ",
+    "Sentiment":"netral"
+  },
+  {
+    "Hotel_Name":"Novotel London West",
+    "Review":" Comphy bed upgraded to executive room with nespresso machine etc for only 24 3 nights quiet room clean 4 free waters in the fridge tho no refill and close to Hammersmith station shops and Starbucks Olympia is in walking distance too  Executive rooms 9th Floor don t have a bath Their website made it look like all rooms did have one and when being at the end of a hall there s no wifi connection possible Mind that during my first two stays here I did have a perfect wifi connection ",
+    "Sentiment":"netral"
+  },
+  {
+    "Hotel_Name":"Hotel Saint Petersbourg Opera",
+    "Review":" Its centrality proximity to our destination  Pity about the two days of rain",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"St George Hotel",
+    "Review":" Didn t like anything about the stay if i had a chance to change or cancel it I would do it right away   Didn t like it at all construction was in progress stuff lied to us about vacancy ",
+    "Sentiment":"negatif"
+  },
+  {
+    "Hotel_Name":"Barcel Milan",
+    "Review":" Free upgrade in Executive Double room complementary daily access to the Spa area Modern design Big and cozy room Open space between bathroom and bedroom is a great concept suitable for a couple Free parking option available Easy to reach from highway   N A",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"WestCord Art Hotel Amsterdam 4 stars",
+    "Review":" The location breakfast friendly staff nice rooms No Negative",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Park Plaza Victoria Amsterdam",
+    "Review":" Top location near Amsterdam Central Urban room was perfect and everything was brand new Bed is like heaven Personnel is quite busy but always responsive and friendly   Pool was very small and kind of chemical too much chlorine",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Ayre Hotel Caspe",
+    "Review":" The staff was very kind and polite and they quickly took care of all our needs The rooms are very comfortable and the cleanings are perfect   In the room they gave us first wi fi signal was very low When we pointed out that the staff immediatly proposed us to change room in order to have a better internet service So we really appreciated their availability However they could work to improve the wi fi system all around the building ",
+    "Sentiment":"positif"
+  },
+  {
+    "Hotel_Name":"Best Western Atlantic Hotel",
+    "Review":" Handy location can see it from the Central train station We got a special deal on a suite so had a decent sized room   Breakfast was okay Typical European but did start at 6am which was good as we had an early flight out ",
+    "Sentiment":"positif"
+  }
+]

@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Prediksi Kepuasan Pelanggan Hotel</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #3b82f6, #6366f1);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    header {
+      text-align: center;
+      margin-top: 30px;
+    }
+
+    header img {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      margin-bottom: 10px;
+      border: 2px solid #fff;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    .container {
+      background: rgba(255, 255, 255, 0.1);
+      padding: 25px;
+      border-radius: 16px;
+      width: 90%;
+      max-width: 600px;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+      backdrop-filter: blur(10px);
+      margin-top: 20px;
+    }
+
+    textarea {
+      width: 100%;
+      height: 100px;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 16px;
+      resize: none;
+      outline: none;
+      color: #333;
+    }
+
+    button {
+      width: 31%;
+      margin-top: 10px;
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: #2563eb;
+      color: #fff;
+      font-weight: bold;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover { background: #1e3a8a; }
+
+    .buttons {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+    }
+
+    .result {
+      margin-top: 20px;
+      text-align: center;
+      font-size: 20px;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.5s ease, transform 0.5s ease;
+    }
+
+    .result.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .positive { color: #22c55e !important; }
+    .negative { color: #ef4444 !important; }
+    .neutral  { color: #facc15 !important; }
+
+    .history {
+      margin-top: 25px;
+      background: rgba(255,255,255,0.15);
+      padding: 10px;
+      border-radius: 10px;
+      max-height: 200px;
+      overflow-y: auto;
+    }
+
+    .history p {
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 6px;
+      padding: 8px;
+      font-size: 14px;
+      margin: 5px 0;
+    }
+
+    canvas {
+      margin-top: 25px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/1946/1946433.png" alt="Hotel Logo">
+    <h1>Prediksi Kepuasan Pelanggan Hotel</h1>
+  </header>
+
+  <div class="container">
+    <textarea id="review" placeholder="Masukkan ulasan pelanggan di sini..."></textarea>
+
+    <div class="buttons">
+      <button onclick="analyzeSentiment()">🔍 Prediksi</button>
+      <button onclick="resetHistory()">🗑 Hapus Riwayat</button>
+      <button onclick="loadDataset()">📂 Muat Dataset</button>
+    </div>
+
+    <div id="result" class="result"></div>
+
+    <canvas id="sentimentChart" width="300" height="300"></canvas>
+
+    <div class="history" id="history">
+      <h4>📜 Riwayat Analisis</h4>
+    </div>
+  </div>
+
+  <script>
+    let counts = { positive: 0, neutral: 0, negative: 0 };
+    let dataset = [];
+
+    const ctx = document.getElementById('sentimentChart').getContext('2d');
+    const chart = new Chart(ctx, {
+      type: 'pie',
+      data: {
+        labels: ['Positif', 'Netral', 'Negatif'],
+        datasets: [{
+          label: 'Sentimen',
+          data: [0, 0, 0],
+          backgroundColor: ['#22c55e', '#facc15', '#ef4444'],
+          borderWidth: 1
+        }]
+      },
+      options: { 
+        plugins: { 
+          legend: { labels: { color: '#fff' } } 
+        } 
+      }
+    });
+
+    function analyzeSentiment() {
+      const review = document.getElementById("review").value.trim();
+      const resultDiv = document.getElementById("result");
+
+      if (!review) {
+        alert("Silakan masukkan ulasan terlebih dahulu!");
+        return;
+      }
+
+      let sentiment = "Netral";
+      let colorClass = "neutral";
+
+  
+      const found = dataset.find(item =>
+        item.Review.toLowerCase().includes(review.toLowerCase())
+      );
+
+      if (found) {
+        sentiment = found.Sentiment.charAt(0).toUpperCase() + found.Sentiment.slice(1);
+      } else {
+        const positiveWords = ["baik", "bagus", "nyaman", "puas", "ramah", "bersih", "mantap", "indah", "menyenangkan"];
+        const negativeWords = ["buruk", "jelek", "kotor", "kecewa", "lambat", "parah", "bising", "mahal"];
+        let score = 0;
+        for (let w of positiveWords) if (review.toLowerCase().includes(w)) score++;
+        for (let w of negativeWords) if (review.toLowerCase().includes(w)) score--;
+        if (score > 0) sentiment = "Positif";
+        else if (score < 0) sentiment = "Negatif";
+      }
+
+      if (sentiment === "Positif") { colorClass = "positive"; counts.positive++; }
+      else if (sentiment === "Negatif") { colorClass = "negative"; counts.negative++; }
+      else { colorClass = "neutral"; counts.neutral++; }
+
+      resultDiv.innerHTML = `<p class="${colorClass}">Hasil Analisis: ${sentiment}</p>`;
+      resultDiv.classList.add("show");
+
+      updateChart();
+      addHistory(review, sentiment);
+      document.getElementById("review").value = "";
+    }
+
+   
+    function addHistory(text, sentiment) {
+      const history = document.getElementById("history");
+      const p = document.createElement("p");
+      p.innerHTML = `<b>${sentiment}:</b> ${text}`;
+      history.appendChild(p);
+    }
+
+
+    function resetHistory() {
+      document.getElementById("history").innerHTML = "<h4>📜 Riwayat Analisis</h4>";
+      counts = { positive: 0, neutral: 0, negative: 0 };
+      updateChart();
+      document.getElementById("result").innerHTML = "";
+    }
+
+
+    function updateChart() {
+      chart.data.datasets[0].data = [counts.positive, counts.neutral, counts.negative];
+      chart.update();
+    }
+
+
+    async function loadDataset() {
+      try {
+        const response = await fetch('hotel_reviews_sample.json');
+        dataset = await response.json();
+
+        resetHistory();
+        dataset.forEach(item => {
+          if (item.Sentiment === "positif") counts.positive++;
+          else if (item.Sentiment === "negatif") counts.negative++;
+          else counts.neutral++;
+        });
+
+        updateChart();
+        alert(`✅ Berhasil memuat ${dataset.length} data dari dataset!`);
+      } catch (error) {
+        console.error("Gagal memuat dataset:", error);
+        alert("❌ Gagal memuat dataset! Pastikan file 'hotel_reviews_sample.json' ada di folder yang sama dengan index.html");
+      }
+    }
+  </script>
+</body>
+</html>
